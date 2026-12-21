@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210">
+  <defs>
+    <pattern id="ribs" width="10" height="60" patternUnits="userSpaceOnUse">
+      <path fill="#081543" opacity=".2" d="M2 0h5v60H2z"/>
+      <path fill="#fff" opacity=".3" d="M7 0h1v60H7z"/>
+    </pattern>
+    <g id="box">
+      <path d="M0 0 159-43l73 23L72 24z" fill="currentColor"/>
+      <path d="M0 0 159-43l73 23L72 24z" fill="white" opacity=".28"/>
+      <g transform="matrix(1 -.275 0 1 72 24)">
+        <rect width="160" height="55" fill="currentColor"/>
+        <rect x="6" y="5" width="148" height="45" fill="url(#ribs)"/>
+        <path d="M3 2h154M3 52h154" stroke="#fff" opacity=".55" fill="none"/>
+        <rect x="126" y="9" width="21" height="9" fill="#f2fcff"/>
+      </g>
+      <g transform="matrix(1 .333 0 1 0 0)">
+        <rect width="72" height="55" fill="currentColor"/>
+        <rect width="72" height="55" fill="#1a2446" opacity=".4"/>
+        <path d="M3 4H69V51H3ZM36 4v47M4 23h65M4 32h65" stroke="#172843" opacity=".55" stroke-width="2" fill="none"/>
+        <path d="M10 4v47M28 4v47M44 4v47M62 4v47" stroke="#e9f4ff" stroke-width="2" opacity=".83"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#box" x="25" y="117" color="#145d94"/>
+  <use href="#box" x="25" y="61" color="#ee8a37"/>
+  <path d="M227 35c0 16-18 35-18 35s-18-19-18-35a18 18 0 0 1 36 0Z" fill="#005582" stroke="white" stroke-width="2"/>
+  <circle cx="209" cy="35" r="7" fill="white"/>
+</svg>

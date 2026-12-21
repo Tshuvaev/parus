@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 120" fill="none">
+  <defs>
+    <path id="depth" d="M-35 134Q25 85 93 96C211 116 248 63 281 26S361-2 391-32M358 180C400 133 370 73 465 62S593 30 657-39"/>
+    <g id="set"><use href="#depth"/><use href="#depth" x="9" y="4"/><use href="#depth" x="18" y="8"/></g>
+  </defs>
+  <g stroke="#9decff" stroke-opacity=".26" stroke-width="1.1">
+    <use href="#set" x="-54" y="-24"/><use href="#set" x="-27" y="-12"/><use href="#set"/><use href="#set" x="27" y="12"/><use href="#set" x="54" y="24"/><use href="#set" x="81" y="36"/>
+  </g>
+  <path d="M70 120Q122 15 207 43C287 69 357 82 431 30Q486-10 560 51" stroke="#cef4ff" stroke-opacity=".77" stroke-dasharray="4 6" stroke-linecap="round" stroke-width="1.6"/>
+  <g fill="#fff">
+    <circle cx="207" cy="43" r="4"/><circle cx="207" cy="43" r="9" fill="none" stroke="white" stroke-opacity=".75"/>
+    <circle cx="431" cy="30" r="4"/><circle cx="431" cy="30" r="9" fill="none" stroke="white" stroke-opacity=".75"/>
+    <path transform="translate(567 57) rotate(128)" d="m0-15 10 27-10-6-10 6Z"/>
+  </g>
+</svg>

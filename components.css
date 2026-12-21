@@ -1,0 +1,23 @@
+/* Shared UI atoms: storefront, admin, import. */
+:root { --control-height:44px; --control-radius:7px; --control-pad:12px; --control-gap:5px; --control-border:#a6b4bd; --control-focus:#267497; --control-surface:#fff; --control-action:#006d9d; }
+:focus-visible { outline:3px solid var(--control-focus); outline-offset:3px; }
+:is(.btn,.catalog-toggle,.head-request,.im-btn) { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--control-height); border-radius:var(--control-radius); padding:8px var(--control-pad); font:var(--type-action); text-decoration:none; text-align:center; }
+:is(.primary,.catalog-toggle,.im-btn.main) { background:var(--control-action); color:#fff; }
+:is(.primary,.catalog-toggle,.im-btn.main):hover:not(:disabled) { background:#005d89; }
+.im-btn:not(.main) { border:1px solid var(--control-border); background:var(--control-surface); color:var(--ink,#18252d); }
+:is(.btn,.im-btn,select,textarea,.form-control):disabled { opacity:.68; cursor:not-allowed; }
+.select-field { display:grid; gap:var(--control-gap); min-width:0; font:var(--type-body); }
+:is(select,textarea,.form-control,.checkout input,.admin-panel input:not([type=checkbox],[type=file])) { box-sizing:border-box; min-width:0; min-height:var(--control-height); padding:8px var(--control-pad); border:1px solid var(--control-border); border-radius:var(--control-radius); background:var(--control-surface); color:var(--ink,#18252d); font:var(--type-body); }
+select { max-inline-size:100%; }
+:is(textarea,.form-control) { display:block; width:100%; }
+textarea { min-height:5rem; resize:vertical; }
+
+/* Keep native keyboard and touch behavior; style the popup where supported. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select, select::picker(select) { appearance:base-select; }
+  select::picker-icon { margin-inline-start:auto; }
+  select::picker(select) { box-sizing:border-box; inline-size:anchor-size(width); min-inline-size:0; max-block-size:min(18rem,45dvh); margin-block:4px; padding:4px; overflow-x:hidden; overflow-y:auto; border:1px solid var(--control-border); border-radius:var(--control-radius); background:var(--control-surface); color:var(--ink,#18252d); font:var(--type-body); box-shadow:0 6px 18px #182b4024; }
+  select option { min-block-size:36px; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; border-radius:calc(var(--control-radius) - 2px); }
+  select option:checked { background:#edf7fc; }
+  select option:is(:hover,:focus-visible) { background:#dceef8; }
+}
