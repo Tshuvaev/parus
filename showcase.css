@@ -4,7 +4,6 @@
   --block-space:clamp(1.5rem,2.5vw,2.5rem);
 }
 #home .shop-section { margin-top:var(--section-space) }
-#home #certificates { margin-bottom:var(--section-space) }
 #home .section-head { margin-bottom:clamp(1.25rem,1.8vw,1.875rem) }
 #home .about-facts,#home .promos,#page .info-cards,#page .info-action { margin-top:var(--block-space) }
 #home .about-quick { padding-top:var(--block-space) }
@@ -103,8 +102,7 @@ footer { padding-top:clamp(2.25rem,3.5vw,4rem) }
 .bulletins { position:relative; display:grid; overflow:hidden; background:#e6f1f8 }
 .bulletins > [aria-live] { display:grid; min-width:0 }
 .bulletin { display:block; padding:clamp(20px,2vw,30px); padding-bottom:80px; background:linear-gradient(#e4edf3 46%,transparent 74%),url("assets/rigging-banner.webp") right bottom / auto 57% no-repeat #e4edf3 }
-.bulletin:nth-child(2) { background:#dcf3f1 url("assets/papers.svg") right -12px bottom -10px / auto 55% no-repeat }
-.bulletin:nth-child(3) { background:#f7eee4 url("assets/freight.svg") right -12px bottom -12px / auto 51% no-repeat }
+.bulletin:nth-child(2) { background:#f7eee4 url("assets/freight.svg") right -12px bottom -12px / auto 51% no-repeat }
 .bulletin span { font:var(--type-nav); color:#405975 }
 .bulletin h2 { max-width:17ch; text-wrap:balance; margin-block:10px 16px; font-size:clamp(21px,1.75vw,27px); line-height:1.13; letter-spacing:-.03em }
 .bulletin strong { display:flex; gap:6px; align-items:center; color:#075781; font:var(--type-action) }

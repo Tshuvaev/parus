@@ -5,7 +5,7 @@ const {categories, products: catalogueProducts} = window.PARUS || {categories:[]
 const products = catalogueProducts.filter(p=>p.status!=="draft");
 const infoSections = new Map([
   ["company", "О компании"], ["delivery", "Доставка и самовывоз"],
-  ["documents", "Сертификаты и документы"], ["contacts", "Контакты"],
+  ["documents", "Документы"], ["contacts", "Контакты"],
 ]);
 const titleDescription = document.querySelector('meta[name="description"]');
 const defaultDescription = titleDescription?.content || "";
@@ -244,8 +244,9 @@ function applyPublicContent(root, data) {
     if(key === "contacts.email") {
       const email = encodeURIComponent(text).replace(/%40/g,"@");
       node.setAttribute("href","mailto:"+email+(node.dataset.emailSubject?"?subject="+encodeURIComponent(node.dataset.emailSubject):""));
-    } else if(key === "contacts.telegram") {
+    } else if(key === "contacts.telegram" || key === "contacts.max") {
       node.hidden = !text;
+      if(key==="contacts.max") node.closest("[data-max-container]")?.toggleAttribute("hidden",!text);
       if(text) node.setAttribute("href",text);
       else node.removeAttribute("href");
     } else node.setAttribute("href","tel:"+text.replace(/[^+\d]/g,""));
@@ -518,6 +519,7 @@ function render({scroll=false}={}) {
       slot.append($("#company-"+name).content.cloneNode(true));
     }
   }
+  configureMaxLinks();
   if($("#sort")) $("#sort").value=sort;
   countBadge();
   selectionCounts(view);
@@ -528,7 +530,7 @@ function render({scroll=false}={}) {
   if(scroll) {
     const section=offline?"#"+params.get("section"):location.hash;
     const companyAnchor = view==="company" && ["#company-numbers","#company-production","#company-supply"].includes(section);
-    const target=companyAnchor ? $(section) : home && ["catalog","delivery","about","certificates","contacts","main"].includes(anchor) ? document.getElementById(anchor) : null;
+    const target=companyAnchor ? $(section) : home && ["catalog","delivery","about","contacts","main"].includes(anchor) ? document.getElementById(anchor) : null;
     if(target) { target.scrollIntoView({behavior:"instant"}); if(companyAnchor) target.focus({preventScroll:true}); }
     else window.scrollTo({top:0,behavior:"instant"});
     if(!target && document.activeElement!==search) $("#main").focus({preventScroll:true});
@@ -592,5 +594,52 @@ search.addEventListener("input",()=>$("#clear-search").hidden=!search.value);
 $("#clear-search").addEventListener("click",()=>{search.value="";$("#clear-search").hidden=true;search.focus();});
 window.addEventListener("hashchange",()=>render({scroll:true}));
 window.addEventListener("storage",e=>{if(e.key===cartKey && !busy){cart=readCart();render();}});
+
+
+// Supply the company's verified MAX profile URL here when it is received.
+// An absent link is intentionally hidden rather than pointing to an unrelated profile.
+const maxProfileUrl = "";
+function configureMaxLinks() {
+  if(!maxProfileUrl) return;
+  for(const link of document.querySelectorAll("[data-max-link]")) {
+    link.href=maxProfileUrl;link.hidden=false;link.closest("[data-max-container]")?.removeAttribute("hidden");
+  }
+}
+const galleryDialog = document.querySelector(".gallery-dialog");
+let galleryItems = [], galleryIndex = 0, galleryOpener = null;
+function updateGalleryPhoto() {
+  const item=galleryItems[galleryIndex], image=item.querySelector("img");
+  const preview=galleryDialog.querySelector("[data-gallery-image]");
+  preview.src=image.src;preview.alt=image.alt;
+  galleryDialog.querySelector("[data-gallery-count]").textContent=(galleryIndex+1)+" / "+galleryItems.length;
+  galleryDialog.querySelector("[data-gallery-description]").textContent=item.querySelector(".gallery-caption")?.textContent || image.alt;
+  galleryDialog.querySelector("[data-gallery-prev]").hidden=galleryItems.length<2;
+  galleryDialog.querySelector("[data-gallery-next]").hidden=galleryItems.length<2;
+}
+function moveGalleryPhoto(direction) {
+  galleryIndex=(galleryIndex+direction+galleryItems.length)%galleryItems.length;
+  updateGalleryPhoto();
+}
+document.addEventListener("click", event=>{
+  const opener=event.target.closest("[data-gallery-photo]");
+  if(!opener) return;
+  galleryOpener=opener;
+  galleryItems=[...opener.closest("[data-gallery]").querySelectorAll("[data-gallery-photo]")];
+  galleryIndex=galleryItems.indexOf(opener);
+  updateGalleryPhoto();
+  galleryDialog.showModal();
+  galleryDialog.querySelector("[data-gallery-close]").focus();
+});
+galleryDialog.querySelector("[data-gallery-close]").onclick=()=>galleryDialog.close();
+galleryDialog.querySelector("[data-gallery-prev]").onclick=()=>moveGalleryPhoto(-1);
+galleryDialog.querySelector("[data-gallery-next]").onclick=()=>moveGalleryPhoto(1);
+galleryDialog.addEventListener("click",event=>{if(event.target===galleryDialog)galleryDialog.close();});
+galleryDialog.addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft"){event.preventDefault();moveGalleryPhoto(-1);}
+  if(event.key==="ArrowRight"){event.preventDefault();moveGalleryPhoto(1);}
+});
+galleryDialog.addEventListener("close",()=>galleryOpener?.focus());
+window.addEventListener("hashchange",()=>{if(galleryDialog.open)galleryDialog.close();});
+
 navigation();
 render({scroll:Boolean(location.hash)});
