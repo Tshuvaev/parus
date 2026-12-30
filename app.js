@@ -644,7 +644,7 @@ window.addEventListener("storage",e=>{if(e.key===cartKey && !busy){cart=readCart
 
 // Supply the company's verified MAX profile URL here when it is received.
 // An absent link is intentionally hidden rather than pointing to an unrelated profile.
-const maxProfileUrl = "";
+const maxProfileUrl = "https://max.ru/u/f9LHodD0cOLtBitbfGsPuuwSS6BOLI8rC0Y43KDjb-tL1AIq7gkVL0KRwM4";
 function configureMaxLinks() {
   if(!maxProfileUrl) return;
   for(const link of document.querySelectorAll("[data-max-link]")) {

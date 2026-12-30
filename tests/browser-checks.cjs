@@ -77,8 +77,11 @@ async function run() {
       assert.equal(mapUrl.searchParams.get('ll'),'132.020924,43.246955');
       assert.match(mapUrl.searchParams.get('pt'),/^132\.020924,43\.246955,/);
       const max = page.locator('#page [data-max-link]');
-      if(await max.isVisible()) assert.match(await max.getAttribute('href'),/^https:\/\//);
-      else assert.equal(await max.getAttribute('href'),null);
+      assert.equal(await max.isVisible(),true);
+      assert.equal(await max.getAttribute('href'),"https://max.ru/u/f9LHodD0cOLtBitbfGsPuuwSS6BOLI8rC0Y43KDjb-tL1AIq7gkVL0KRwM4");
+      const footerMax = page.locator('.footnote [data-max-link]');
+      assert.equal(await footerMax.isVisible(),true);
+      assert.equal(await footerMax.getAttribute('href'),await max.getAttribute('href'));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
       await open('#/catalog/rigging','Такелаж');
