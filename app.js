@@ -152,6 +152,52 @@ for(const button of document.querySelectorAll("[data-news]")) button.onclick=()=
   $("#news-counter").textContent=(i+1)+" / "+bulletins.length;
 };
 
+
+// Keep the live harbor illustration and the configured first banner intact.
+const hero = document.querySelector(".hero");
+const heroTitle = hero.querySelector("[data-banner-title]");
+const heroDescription = hero.querySelector("[data-banner-description]");
+const heroLink = hero.querySelector("[data-banner-link]");
+const heroDots = [...hero.querySelectorAll("[data-hero-index]")];
+const extraHeroSlides = [
+  {title:"Такелаж для флота", description:"Выберите судовой такелаж в каталоге.", button:"Смотреть такелаж", href:"#/catalog/rigging", image:"rigging"},
+  {title:"Доставка и самовывоз", description:"Узнайте, как получить заказ во Владивостоке или другом городе.", button:"Условия доставки", href:"#/delivery", image:"delivery"},
+];
+let heroIndex = 0, firstHeroSlide;
+function showHeroSlide(index) {
+  if(heroIndex===0) firstHeroSlide = {
+    title:[...heroTitle.childNodes].map(node=>node.cloneNode(true)),
+    description:[...heroDescription.childNodes].map(node=>node.cloneNode(true)),
+    button:heroLink.textContent, href:heroLink.getAttribute("href"),
+    image:hero.dataset.bannerImage, custom:hero.hasAttribute("data-banner-custom"),
+  };
+  heroIndex=(index+heroDots.length)%heroDots.length;
+  const slide=heroIndex===0?firstHeroSlide:extraHeroSlides[heroIndex-1];
+  if(heroIndex===0) {
+    heroTitle.replaceChildren(...slide.title.map(node=>node.cloneNode(true)));
+    heroDescription.replaceChildren(...slide.description.map(node=>node.cloneNode(true)));
+  } else {
+    heroTitle.textContent=slide.title;
+    heroDescription.textContent=slide.description;
+  }
+  heroLink.textContent=slide.button;
+  heroLink.setAttribute("href",slide.href);
+  hero.dataset.bannerImage=slide.image;
+  hero.toggleAttribute("data-banner-custom",Boolean(slide.custom));
+  heroDots.forEach((dot,n)=>{if(n===heroIndex)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});
+  hero.querySelector("[data-hero-status]").textContent=(heroIndex+1)+" из "+heroDots.length+": "+heroTitle.textContent;
+}
+for(const button of hero.querySelectorAll("[data-hero-step]"))
+  button.onclick=()=>showHeroSlide(heroIndex+Number(button.dataset.heroStep));
+heroDots.forEach(dot=>dot.onclick=()=>showHeroSlide(Number(dot.dataset.heroIndex)));
+hero.querySelector(".hero-controls").addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight") {
+    event.preventDefault();
+    showHeroSlide(heroIndex+(event.key==="ArrowLeft"?-1:1));
+    heroDots[heroIndex].focus();
+  }
+});
+
 function saved(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }

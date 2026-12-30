@@ -202,3 +202,31 @@ footer { padding-top:clamp(2.25rem,3.5vw,4rem) }
   #shelf-items { scroll-behavior:auto }
   .category-card:hover,.shelf-card>a:hover img { transform:none }
 }
+
+/* Primary editorial carousel: stable layout and accessible, manual controls. */
+.hero { min-height:310px; display:flex; align-items:center }
+.hero .hero-copy { padding-bottom:82px }
+@media(min-width:731px) and (max-width:1050px) { .hero[data-banner-image=harbor] .hero-copy { padding-bottom:82px } }
+.hero-controls { position:absolute; left:clamp(18px,2.7vw,42px); bottom:14px; display:flex; align-items:center; gap:5px; background:#fff; color:#193951; padding:3px; border-radius:30px; z-index:2 }
+.hero-controls button { display:grid; place-items:center; background:transparent; color:inherit; border-radius:50%; width:40px; height:40px; padding:0 }
+.hero-controls button:hover { background:#eaf5fb }
+.hero-controls button:focus-visible { outline:2px solid #0079af; outline-offset:-2px }
+.hero-controls [data-hero-step="-1"] svg { transform:rotate(180deg) }
+.hero-dots { display:flex; align-items:center; gap:0 }
+.hero-dots button { width:28px }
+.hero-dots button::before { content:""; width:8px; height:8px; border-radius:100px; background:#a6b4bd }
+.hero-dots button[aria-current="true"]::before { width:18px; background:#0a436c }
+.hero[data-banner-image="rigging"]::before { background:linear-gradient(90deg,#daeaf4 36%,#daeaf400 85%),url("assets/rigging-banner.webp") right center/cover no-repeat }
+.hero[data-banner-image="delivery"]::before { background:linear-gradient(90deg,#daeaf4 32%,#daeaf400 75%),url("assets/freight.svg") right 7% center/min(46%,420px) auto no-repeat }
+.hero:is([data-banner-image="rigging"],[data-banner-image="delivery"]) .hero-copy { max-width:65%; overflow-wrap:anywhere }
+.hero:is([data-banner-image="rigging"],[data-banner-image="delivery"]) p { max-width:100% }
+@media(max-width:600px) {
+  .hero { min-height:365px; align-items:flex-start }
+  .hero[data-banner-image=harbor] .hero-copy { padding-bottom:clamp(158px,43vw,210px) }
+  .hero:is([data-banner-image="rigging"],[data-banner-image="delivery"]) .hero-copy { max-width:100%; padding:22px 20px 180px }
+  .hero[data-banner-image="rigging"]::before { background:linear-gradient(#daeaf4 47%,#daeaf400 85%),url("assets/rigging-banner.webp") right bottom/100% auto no-repeat }
+  .hero[data-banner-image="delivery"]::before { background:linear-gradient(#daeaf4 50%,#daeaf400 85%),url("assets/freight.svg") right 16px bottom 58px/55% auto no-repeat }
+  .hero-controls { left:12px; bottom:12px }
+  .hero-controls button { height:40px; width:40px }
+  .hero-dots button { width:28px }
+}

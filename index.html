@@ -68,9 +68,19 @@
     <noscript><p class="wrap"><a class="text-link" href="https://paruscompany.ru/">Открыть каталог компании без JavaScript</a></p></noscript>
     <div class="wrap" id="home" hidden>
       <section class="promos" id="promos" aria-label="Главный баннер">
-        <article class="hero" data-banner-image="harbor">
+        <article class="hero" data-banner-image="harbor" aria-label="Предложения Паруса" aria-roledescription="карусель">
           <canvas class="harbor" aria-hidden="true"></canvas>
           <div class="hero-copy"><h1 data-banner-title>Судовое<br>снабжение</h1><p data-banner-description>Такелаж и оборудование для флота<br class="desktop-break"> с доставкой по России.</p><a class="btn main-btn" data-banner-link href="#catalog">Перейти в каталог</a></div>
+          <div class="hero-controls" aria-label="Управление слайдами">
+            <button type="button" data-hero-step="-1" aria-label="Предыдущий баннер"><svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></button>
+            <div class="hero-dots" aria-label="Выбор слайда">
+              <button type="button" data-hero-index="0" aria-label="Судовое снабжение" aria-current="true"></button>
+              <button type="button" data-hero-index="1" aria-label="Такелаж"></button>
+              <button type="button" data-hero-index="2" aria-label="Доставка"></button>
+            </div>
+            <button type="button" data-hero-step="1" aria-label="Следующий баннер"><svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></button>
+            <span class="sr-only" role="status" data-hero-status>1 из 3</span>
+          </div>
           <button type="button" class="motion-control" hidden aria-label="Приостановить анимацию порта"></button>
         </article>
         <aside class="bulletins" aria-label="Полезно покупателям" aria-roledescription="карусель">

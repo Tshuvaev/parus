@@ -35,6 +35,16 @@ async function run() {
       };
       await open('');
       assert.equal(await page.locator('.bulletin').count(),2);
+      assert.equal(await page.locator('.hero').getAttribute('data-banner-image'),'harbor');
+      await page.locator('[data-hero-step="1"]').click();
+      assert.equal((await page.locator('[data-banner-title]').innerText()).replace(/\s+/g,' '),'Такелаж для флота');
+      assert.equal(await page.locator('[data-banner-link]').getAttribute('href'),'#/catalog/rigging');
+      await page.locator('[data-hero-index="2"]').click();
+      assert.equal((await page.locator('[data-banner-title]').innerText()).replace(/\s+/g,' '),'Доставка и самовывоз');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('.hero').getAttribute('data-banner-image'),'harbor');
+      assert.equal(await page.locator('[data-hero-index="0"]').getAttribute('aria-current'),'true');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.locator('[data-news="1"]').click();
       assert.match(await page.locator('.bulletin:not([hidden])').innerText(),/Доставка/);
       assert.equal(await page.locator('#certificates').count(),0);
