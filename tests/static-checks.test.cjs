@@ -55,7 +55,9 @@ test('location has an address query and fallback map link', () => {
 
 test('unconfigured MAX links are not actionable', () => {
   assert.equal(count(/<a\b[^>]*data-max-link[^>]*hidden[^>]*>/g), 2);
-  assert.match(app, /const maxProfileUrl = "";/);
+  const configured = app.match(/const maxProfileUrl = "([^"]*)";/)?.[1];
+  assert.notEqual(configured,undefined);
+  if(configured) assert.equal(new URL(configured).protocol,'https:');
 });
 
 test('the preview remains explicitly static', () => {

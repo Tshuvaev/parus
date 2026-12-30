@@ -10,7 +10,8 @@ This is the public GitHub Pages preview. It is not proof of the availability of 
 | Type and shared UI | `typography.css`, `components.css`, `styles.css` | Token reuse, contrast, focus, layout |
 | Catalog and presentation | `catalog.css`, `sections.css`, `showcase.css` | Desktop/mobile screenshots, no overflow/regressions |
 | Hero animation and copy behavior | `harbor.js`, `text-flow.js` | Reduced motion, layout and performance |
-| Static regression checks | `tests/static-checks.test.cjs` | `node --test tests/*.test.cjs` |
+| Static regression checks | `tests/static-checks.test.cjs` | `npm test` (no external dependencies) |
+| Browser regression checks | `tests/browser-checks.cjs` | `npm run test:browser` after pinned Playwright + Chromium install |
 | Future 1C import | `docs/import-workflow.md` | Design and acceptance cases; not implemented |
 
 ## Maintain the map
