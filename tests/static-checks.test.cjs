@@ -49,7 +49,10 @@ test('gallery reuses the same template and has keyboard controls', () => {
 test('location has an address query and fallback map link', () => {
   const frame = html.match(/<iframe[^>]*src="([^"]+)"/)?.[1];
   assert.ok(frame);
-  assert.match(decodeURIComponent(frame), /Тимирязева, 27, строение 2/);
+  const marker = new URL(frame.replaceAll("&amp;", "&"));
+  assert.equal(marker.searchParams.get("ll"), "132.020924,43.246955");
+  assert.equal(marker.searchParams.get("pt")?.split(",").slice(0,2).join(","), marker.searchParams.get("ll"));
+  assert.equal(marker.searchParams.get("z"), "17");
   assert.match(html, /href="https:\/\/yandex\.ru\/maps\/\?text=/);
 });
 

@@ -71,7 +71,11 @@ async function run() {
       assert.equal(await page.locator('#page a[href="tel:+79046238615"]').count(),1);
       assert.equal(await page.locator('#page a[href="tel:+79146973564"]').count(),1);
       assert.equal(await page.locator('#page [data-content="contacts.officeAddress"]').innerText(),'ул. Тимирязева, 27, стр. 2');
-      assert.match(decodeURIComponent(await page.locator('.contacts-map iframe').getAttribute('src')),/Тимирязева, 27, строение 2/);
+      const map = page.locator('.contacts-map iframe');
+      assert.equal(await map.isVisible(),true);
+      const mapUrl = new URL(await map.getAttribute('src'));
+      assert.equal(mapUrl.searchParams.get('ll'),'132.020924,43.246955');
+      assert.match(mapUrl.searchParams.get('pt'),/^132\.020924,43\.246955,/);
       const max = page.locator('#page [data-max-link]');
       if(await max.isVisible()) assert.match(await max.getAttribute('href'),/^https:\/\//);
       else assert.equal(await max.getAttribute('href'),null);
